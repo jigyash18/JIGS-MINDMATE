@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>JIGS | Listening Space</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans&display=swap" rel="stylesheet">
+
+<style>
+
+
+body{
+  margin:0;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  background:#f8f9fe;
+}
+
+
+.navbar{
+  display:flex;
+  align-items:center;
+  padding:20px 60px;
+  position:relative; /* IMPORTANT */
+}
+
+.logo{
+  font-size:28px;
+  font-weight:700;
+  color:#7c6cf2;
+}
+
+.nav-links{
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  gap:40px;
+}
+
+.nav-links a{
+  text-decoration:none;
+  color:#555;
+}
+
+.nav-links .active{
+  color:#7c6cf2;
+  border-bottom:2px solid #7c6cf2;
+}
+
+
+.container{
+  display:flex;
+  height:90vh;
+}
+
+
+.left{
+  width:25%;
+  padding:50px;
+}
+
+.title{
+  font-size:34px;
+  color:#6c63ff;
+  font-weight:700;
+  line-height:1.2;
+}
+
+.subtitle{
+  margin-top:10px;
+  color:#777;
+}
+
+.robot{
+  width:80%;
+  margin-top:40px;
+  border-radius:20px;
+}
+
+
+.chat-area{
+  width:75%;
+  display:flex;
+  flex-direction:column;
+}
+
+.chat-box{
+  flex:1;
+  overflow-y:auto;
+  padding:20px;
+}
+
+
+.message{
+  margin-bottom:20px;
+  display:flex;
+}
+
+.bot{
+  justify-content:flex-start;
+}
+
+.user{
+  justify-content:flex-end;
+}
+
+.bubble{
+  max-width:65%;
+  padding:12px 18px;
+  border-radius:20px;
+  font-size:14px;
+  line-height:1.5;
+}
+
+.bot .bubble{
+  background:white;
+}
+
+.user .bubble{
+  background:#6c63ff;
+  color:white;
+}
+
+
+.input-box{
+  display:flex;
+  gap:10px;
+  padding:15px;
+}
+
+.input-box input{
+  flex:1;
+  padding:12px;
+  border-radius:25px;
+  border:1px solid #ccc;
+}
+
+.input-box button{
+  background:#6c63ff;
+  color:white;
+  border:none;
+  border-radius:50%;
+  width:45px;
+  height:45px;
+  cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+  <div class="logo">JIGS</div>
+
+  <div class="nav-links">
+    <a href="dashboard.html">Home</a>
+    <a href="#" class="active">Chat</a>
+    <a href="focussession.html">Focus</a>
+    <a href="reviewinsights.html">Insights</a>
+  </div>
+</div>
+
+<div class="container">
+
+ 
+  <div class="left">
+    <div class="title">The Listening<br>Space</div>
+    <p class="subtitle">A space where you can share what’s on your mind.</p>
+
+    
+    <img src="https://www.tredence.com/uploads/img/blog-img-1773161867.jpg" class="robot">
+  </div>
+
+
+  <div class="chat-area">
+    <div id="chatBox" class="chat-box"></div>
+
+    <div class="input-box">
+      <input type="text" id="userInput" placeholder="Share your thoughts...">
+      <button onclick="sendMessage()">➤</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+
+
+let lastTopic = "";
+let step = 0;
+
+
+const topics = {
+  communication: ["communication", "talk", "speaking", "confidence", "presentation"],
+  study: ["study", "exam", "marks", "focus", "learning"],
+  fitness: ["gym", "fitness", "health", "workout"],
+  sports: ["cricket", "football", "sports"],
+  music: ["music", "singing", "instrument"],
+  coding: ["coding", "programming", "debug"],
+  general: []
+};
+
+
+function detectTopic(text){
+  text = text.toLowerCase();
+
+  for(let key in topics){
+    for(let word of topics[key]){
+      if(text.includes(word)){
+        return key;
+      }
+    }
+  }
+  return "general";
+}
+
+
+function generateResponse(text){
+
+  let topic = detectTopic(text);
+
+
+  // if(topic !== lastTopic){
+  //   step = 0;
+  //   lastTopic = topic;
+  // }
+
+  lastTopic = topic;
+
+
+
+  if(step === 0){
+    step++;
+    return "Hmm… got it. Tell me one thing — what exactly feels difficult in this?";
+  }
+
+  if(step === 1){
+    step++;
+
+    if(topic === "communication"){
+      return "Is it more about confidence, clarity, or expressing thoughts properly?";
+    }
+
+    if(topic === "study"){
+      return "Is the issue focus, understanding concepts, or consistency?";
+    }
+
+    return "Got you. When does this problem usually happen?";
+  }
+
+  if(step === 2){
+    step++;
+
+    if(topic === "communication"){
+      return "Try this — speak for 2 minutes in front of a mirror. No perfection, just flow.";
+    }
+
+    if(topic === "study"){
+      return "Start small — just 25 minutes of focused study. No distractions.";
+    }
+
+    if(topic === "sports"){
+      return "Consistency matters. Even 30 mins daily helps a lot.";
+    }
+
+    return "Take one small action today. Not big, just one.";
+  }
+
+  if(step === 3){
+    step++;
+
+    return `Also… try the <a href="focussession.html" style="color:#6c63ff;">Focus Session</a>. It helps you build consistency.`;
+  }
+
+  if(step === 4){
+    return `You can also check your progress in <a href="reviewinsights.html" style="color:#6c63ff;">Insights</a>.`;
+  }
+
+}
+
+
+
+function addMessage(text,type){
+
+  let msg = document.createElement("div");
+  msg.className = "message " + type;
+
+  let bubble = document.createElement("div");
+  bubble.className = "bubble";
+
+  bubble.innerHTML = text;
+
+  msg.appendChild(bubble);
+  document.getElementById("chatBox").appendChild(msg);
+
+  document.getElementById("chatBox").scrollTop =
+  document.getElementById("chatBox").scrollHeight;
+}
+
+
+
+function sendMessage(){
+
+  let input = document.getElementById("userInput");
+  let text = input.value.trim();
+
+  if(text === "") return;
+
+  addMessage(text,"user");
+  input.value="";
+
+  setTimeout(()=>{
+    let reply = generateResponse(text);
+    addMessage(reply,"bot");
+  },400);
+}
+
+
+
+document.getElementById("userInput").addEventListener("keypress",function(e){
+  if(e.key==="Enter") sendMessage();
+});
+
+
+
+window.onload = function(){
+  addMessage("Hey… I’m here. Tell me how your day felt 🙂","bot");
+};
+
+</script>
+
+</body>
+</html>

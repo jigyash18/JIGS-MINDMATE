@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Review Insights</title>
+
+<style>
+
+/* ===== GLOBAL ===== */
+body {
+  margin:0;
+  font-family: Arial;
+  background:#f6f7fb;
+}
+
+/* ===== TOP BAR ===== */
+.topbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:40px 40px;
+}
+
+.logo {
+  color:#6c63ff;
+  font-weight:bold;
+  font-size:22px;
+}
+
+/* CENTER NAV */
+.nav {
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+}
+
+.nav a {
+  margin:0 15px;
+  text-decoration:none;
+  color:#777;
+}
+
+.nav .active {
+  color:#6c63ff;
+  border-bottom:2px solid #6c63ff;
+  padding-bottom:4px;
+}
+
+/* ===== LAYOUT ===== */
+.container {
+  display:flex;
+  gap:20px
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+  width:220px;
+  padding:20px;
+}
+
+.sidebar h3 {
+  color:#5a54d1;
+  margin-bottom:2px;
+}
+
+.sidebar small {
+  color:#888;
+}
+
+.sidebar ul {
+  list-style:none;
+  padding:0;
+  margin-top:20px;
+}
+
+.sidebar li {
+  margin:15px 0;
+  color:#444;
+  font-weight:600;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.sidebar .active {
+  background:#ecebff;
+  padding:10px;
+  border-radius:10px;
+  color:#6c63ff;
+}
+
+/* ===== MAIN ===== */
+.main {
+  flex:1;
+  padding:30px;
+}
+
+/* ===== TITLE ===== */
+.title {
+  font-size:40px;
+  font-weight:800;
+  margin-top:20px;
+}
+
+.subtitle {
+  color:#777;
+  margin-top:10px;
+}
+
+/* ===== CARDS ===== */
+.card {
+  background:#fff;
+  padding:15px;
+  border-radius:16px;
+  margin-top:35px;
+}
+
+/* ===== SUMMARY BOX ===== */
+.summary-box {
+  display:flex;
+  justify-content:space-between;
+}
+
+.summary-item {
+  width:22%;
+  background:#f3f4f9;
+  border-radius:14px;
+  text-align:center;
+  padding:15px;
+}
+
+.summary-item h2 {
+  margin:6px 0;
+  font-size:20px;
+}
+
+/* ===== FOCUS ===== */
+.focus-title {
+  color:#2e7d32;
+}
+
+.progress {
+  height:8px;
+  background:#ddd;
+  border-radius:10px;
+  margin-top:25px;
+}
+
+.progress-bar {
+  width:0%;
+  height:100%;
+  background:#2e7d32;
+  border-radius:10px;
+}
+
+/* ===== STREAK ===== */
+.streak-box {
+  background:#fff;
+  padding:20px;
+  border-radius:16px;
+}
+
+.streak-inner {
+  background:#e89f64;
+  padding:20px;
+  border-radius:12px;
+  text-align:center;
+}
+
+.streak-days {
+  color:#7a4a2f;
+  font-size:28px;
+  font-weight:bold;
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+  background:#6c63ff;
+  color:white;
+  border:none;
+  padding:12px 20px;
+  border-radius:20px;
+  cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- TOP -->
+<div class="topbar">
+  <div class="logo">JIGS</div>
+
+  <div class="nav">
+    <a href="dashboard.html">Dashboard</a>
+    <a class="active">Analytics</a>
+    <a>Community</a>
+    <a>Journal</a>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <h3>Insights</h3>
+  <small>Your Wellness Journey</small>
+
+  <ul>
+    <li>📊 Overview</li>
+    <li class="active">📈 Mood Trends</li>
+    <li onclick="window.location.href='sleepdata.html'">🌙 Sleep Data</li>
+    <li>⚡ Activity</li>
+    <li>📄 Reports</li>
+  </ul>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <div class="title">Review Insights</div>
+  <div class="subtitle">
+    A gentle look at your inner world over the past week. Breathe in, and let's reflect.
+  </div>
+
+  <!-- SUMMARY -->
+  <div class="card">
+    <h3 style="color:#6c63ff; font-size:30px; font-weight:700">Today's Summary</h3>
+    <small style="font-size:14px;">Daily Activity Overview</small>
+
+    <div class="summary-box">
+      <div class="summary-item">
+        💬
+        <h2 id="messages">0</h2>
+        <p>MESSAGES</p>
+      </div>
+
+      <div class="summary-item">
+        🧠
+        <h2 id="sessions">0</h2>
+        <p>SESSIONS</p>
+      </div>
+
+      <div class="summary-item">
+        🌙
+        <h2 id="sleep">No</h2>
+        <p>SLEEP TRACKED</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOCUS -->
+  <div class="card">
+    <h3 class="focus-title">Focus Today</h3>
+
+    <div class="summary-box">
+      <div class="summary-item">
+        ⏱
+        <h2 id="minutes">0</h2>
+        <p>MINUTES</p>
+      </div>
+
+      <div class="summary-item">
+        ✔
+        <h2 id="focusSessions">0</h2>
+        <p>SESSIONS</p>
+      </div>
+
+      <div class="summary-item">
+        🚩
+        <h2>3</h2>
+        <p>GOAL</p>
+      </div>
+    </div>
+
+    <div class="progress">
+      <div class="progress-bar" id="bar"></div>
+    </div>
+
+    <p id="progressText">0/3 Sessions</p>
+
+    <button class="btn"
+      onclick="window.location.href='focussession.html'">
+      Start Focus Session
+    </button>
+  </div>
+
+</div>
+
+<!-- RIGHT SIDE -->
+<div style="width:300px;padding:20px;">
+
+  <div class="streak-box">
+    <h3>Streak Tracker</h3>
+
+    <div class="streak-inner">
+      <div class="streak-days" id="streak">0 days 🔥</div>
+      <p>
+        Keep it up! 3 focus sessions and 7+ sleep daily maintains your fire.
+      </p>
+    </div>
+  </div>
+
+</div>
+
+</div>
+
+<script>
+
+// ===== SLEEP TRACKED (AUTO YES / NO) =====
+const today = new Date().toLocaleDateString('en-US', {
+  year:'numeric',
+  month:'long',
+  day:'numeric'
+});
+
+const lastTrackedDate = localStorage.getItem("sleepTrackedDate");
+const sleepStatus = localStorage.getItem("sleepTrackedToday");
+
+// default NO
+let displayStatus = "No";
+
+// if same day + completed session → YES
+if (sleepStatus === "yes" && lastTrackedDate === today) {
+  displayStatus = "Yes";
+}
+
+// update UI
+document.getElementById("sleep").innerText = displayStatus;
+
+
+// ===== FOCUS DATA (already in your project) =====
+let focusData = JSON.parse(localStorage.getItem("focusHistory")) || [];
+
+let totalMinutes = focusData.reduce((sum, item) => sum + item.minutes, 0);
+let totalSessions = focusData.length;
+
+document.getElementById("minutes").innerText = totalMinutes;
+document.getElementById("focusSessions").innerText = totalSessions;
+
+// progress bar (goal = 3)
+let progress = Math.min((totalSessions / 3) * 100, 100);
+document.getElementById("bar").style.width = progress + "%";
+document.getElementById("progressText").innerText =
+  totalSessions + "/3 Sessions";
+
+
+// ===== SIMPLE STREAK (OPTIONAL BUT NICE) =====
+let sleepHistory = JSON.parse(localStorage.getItem("sleepHistory")) || [];
+
+document.getElementById("streak").innerText =
+  sleepHistory.length + " days 🔥";
+
+</script>
+
+</body>
+</html>
